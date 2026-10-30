@@ -1,0 +1,11 @@
+# For a new instance, place this file at <instance-root>/config/gallery.yaml.
+# Prefer scripts/gallery-setup.ps1 -Initialize, which generates the secret and paths.
+# Legacy server/config.yaml remains supported for existing installations.
+gallery_poc: true
+database: postgresql://gallery:REPLACE_ME@127.0.0.1:55439/gallery_poc
+data_dir: C:/path/to/private/media
+data_url: /api/gallery/media/
+secret: REPLACE_WITH_A_RANDOM_LOCAL_SECRET
+gallery_site_asset_storage: file
+# Server-side directory imports require explicit absolute roots.
+gallery_import_roots: []

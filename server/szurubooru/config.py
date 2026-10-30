@@ -59,10 +59,12 @@ def _running_inside_container() -> bool:
 
 
 def _read_config() -> Dict:
-    ret = _file_config("config.yaml.dist")
-    if os.path.isfile("config.yaml"):
-        ret = _merge(ret, _file_config("config.yaml"))
-    elif os.path.isdir("config.yaml"):
+    config_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    ret = _file_config(os.path.join(config_dir, "config.yaml.dist"))
+    local_config = os.path.join(config_dir, "config.yaml")
+    if os.path.isfile(local_config):
+        ret = _merge(ret, _file_config(local_config))
+    elif os.path.isdir(local_config):
         logger.warning(
             "'config.yaml' should be a file, not a directory, skipping"
         )
