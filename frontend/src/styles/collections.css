@@ -1,0 +1,20 @@
+.collection-page { max-width: 1120px; margin-inline: auto; padding: 24px; }
+.collection-page header h1 { margin-bottom: 8px; }
+.collection-toolbar, .collection-toolbar [role=group] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.collection-toolbar { margin-block: 20px; }
+.collection-toolbar [aria-pressed=true] { background: var(--accent-light); }
+.collection-list, .collection-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-block: 18px; }
+.collection-list button, .collection-members article { display: flex; flex-direction: column; min-width: 0; text-align: left; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg-card); }
+.collection-list button { gap: 8px; padding: 12px; }
+.collection-list img, .collection-members img { display: block; width: 100%; max-height: 190px; object-fit: cover; }
+.collection-members article > button:first-child { display: grid; gap: 8px; text-align: left; }
+.collection-members article > button:last-child { margin: 8px; }
+.collection-form, .collection-manage, .collection-confirm { border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-block: 18px; min-width: 0; }
+.collection-form label, .collection-manage label { display: grid; gap: 8px; margin-block: 12px; }
+.collection-form input, .collection-form textarea, .collection-form select, .collection-manage input, .collection-manage select { width: 100%; max-width: 480px; min-height: 40px; }
+.collection-confirm { background: var(--bg-card); overflow-wrap: anywhere; }
+.collection-confirm button { margin-inline-end: 8px; }
+.collection-order { display: grid; gap: 8px; padding-inline-start: 25px; }
+.collection-order li { min-width: 0; overflow-wrap: anywhere; }
+.collection-order button { margin-inline-start: 8px; }
+@media (max-width: 480px) { .collection-page { padding: 16px; } .collection-list, .collection-members { grid-template-columns: 1fr; } }

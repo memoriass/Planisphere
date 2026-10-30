@@ -1,0 +1,163 @@
+.topbar {
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  background: var(--topbar-bg);
+  border-bottom: 0;
+  color: var(--text-main);
+}
+
+.brand > span { max-width: 220px; overflow: hidden; white-space: nowrap; }
+.topbar button { height: 40px; line-height: 1; }
+.top-actions { flex-shrink: 0; }
+button.brand {
+  background: none;
+  border: none;
+  padding: 0;
+  gap: 8px;
+  min-width: 120px;
+  justify-content: flex-start;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+button.brand:hover {
+  background: none;
+  color: var(--accent);
+}
+
+.brand > svg {
+  color: var(--accent);
+}
+
+.brand > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+}
+
+.top-nav button {
+  background: none;
+  color: var(--text-muted);
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+}
+
+.top-nav button:hover {
+  background: var(--surface-subtle);
+  color: var(--text-main);
+}
+
+.top-nav button.active {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+
+.top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.interface-actions { display: flex; align-items: center; gap: 6px; }
+button.interface-language { height: 40px; min-height: 40px; padding: 0 9px; gap: 5px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card);
+  color: var(--text-main); font-size: 12px; }
+button.interface-language:hover { background: var(--surface-hover); }
+.interface-theme[aria-pressed="true"] { color: var(--accent); background: var(--accent-light); }
+.interface-error { margin: 0; padding: 9px 16px; background: var(--error-bg); color: var(--error-text); }
+.interface-error button { margin-left: 10px; }
+
+.user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.user-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.user-btn svg {
+  color: var(--accent);
+}
+
+.username {
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guest-actions button {
+  min-height: 40px;
+  padding: 6px 14px;
+}
+
+/* Navigation remains available on small screens without a drawer. */
+.admin-btn { color: var(--accent); }
+
+@media (max-width: 800px) {
+  .topbar { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 8px; }
+  .brand > span { max-width: 180px; text-overflow: ellipsis; }
+  .top-nav { order: 3; width: 100%; min-width: 0; height: 44px; margin-top: 6px;
+    overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .top-nav button { flex: 0 0 auto; padding: 0 8px; font-size: 12px; }
+  .username { display: none; }
+  .topbar .user-btn { padding: 8px; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding-inline: 10px; }
+  .top-nav button { white-space: nowrap; padding-inline: 6px; }
+  .top-nav button svg { display: none; }
+  button.brand { min-width: 0; }
+  .brand > span { max-width: 120px; }
+  .guest-actions { gap: 4px; }
+  .guest-actions button { padding-inline: 12px; }
+  .interface-actions { gap: 4px; }
+  .top-actions { gap: 4px; }
+  button.interface-language { padding-inline: 7px; }
+}

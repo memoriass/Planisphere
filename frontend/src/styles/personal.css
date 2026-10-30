@@ -1,0 +1,215 @@
+/* Account Panel Specific */
+.account-summary { display: grid; gap: 14px; margin: 18px 0; }
+.account-summary > p { margin: 0; color: var(--text-muted); }
+.account-summary-actions { justify-content: space-between; }
+.personal-page { width: min(100%, 1120px); margin: 32px auto 64px; padding: 0 20px; }
+.personal-page > header { margin-bottom: 22px; }
+.personal-page > header h1 { margin: 0 0 7px; }
+.personal-page > header p { margin: 0; color: var(--text-muted); }
+.personal-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 20px; }
+.personal-grid > .account-section { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); align-self: start; }
+.personal-grid .account-upload-preferences { grid-column: auto; border-top: 1px solid var(--border); padding-top: 22px; }
+.personal-tokens { grid-column: 1 / -1; }
+.personal-tokens p, .admin-style-settings p { margin: 0; }
+.token-create { display: grid; gap: 12px; }
+.token-create > label { display: grid; gap: 5px; }
+.token-create fieldset { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px; border: 1px solid var(--border); }
+.token-create fieldset label, .token-confirm { display: flex !important; align-items: center; gap: 6px; }
+.token-create input[type="number"] { max-width: 120px; }
+.token-create > button { justify-self: start; }
+.token-secret { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-light); }
+.token-secret code { overflow-wrap: anywhere; user-select: all; }
+.token-secret button { justify-self: start; }
+.token-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.token-list li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding: 10px 0; }
+.token-list li div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.token-list li span, .token-list li small { color: var(--text-muted); }
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.account-upload-preferences { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 20px; }
+.upload-preference-album { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.upload-preference-album label { min-width: 0; }
+
+.account-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.account-user-card {
+  padding: 12px 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.account-user-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.account-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.account-stat-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--accent);
+}
+
+.account-stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-stat-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-feature-settings: "tnum";
+}
+
+.account-stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.account-quota-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.account-quota-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.account-quota-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.account-quota-value {
+  color: var(--text-main);
+  font-feature-settings: "tnum";
+  font-weight: 500;
+}
+
+.account-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--progress-track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.account-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.account-progress-bar.warn {
+  background: #eab308;
+}
+
+.account-progress-bar.danger {
+  background: #ef4444;
+}
+
+.account-unlimited-hint {
+  font-size: 12px;
+  color: #16a34a;
+  margin: 0;
+}
+
+.account-pwd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-pwd-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.account-pwd-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  background: var(--bg-card);
+}
+
+.account-switch-row {
+  margin: 12px 0 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.text-btn:hover {
+  background: none;
+  color: var(--accent-hover);
+}
+
+@media (max-width: 680px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .personal-grid { grid-template-columns: 1fr; }
+  .personal-page { padding: 0 12px; }
+}
+.admin-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 16px; }
+.admin-fields:disabled { opacity: .7; }
+.admin-invite-result input { width: 100%; min-width: 0; }

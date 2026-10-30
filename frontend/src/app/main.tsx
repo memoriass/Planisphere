@@ -1,0 +1,22 @@
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+import "../styles/transparency.css";
+import "../styles/collections.css";
+import "../styles/theme.css";
+import "../styles/styles.css";
+import "../styles/navigation.css";
+import "../styles/dialogs.css";
+import "../styles/gallery-display.css";
+import "../styles/explore.css";
+import "../styles/viewer.css";
+import "../styles/artwork.css";
+import "../styles/admin.css";
+import "../styles/personal.css";
+import "../styles/admin-groups.css";
+import "../styles/admin-tags.css";
+import "../styles/site-content.css";
+import "../styles/metadata.css";
+import "../styles/landing.css";
+import "../styles/upload.css";
+
+createRoot(document.getElementById("root")!).render(<App />);

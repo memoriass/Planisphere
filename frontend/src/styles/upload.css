@@ -1,0 +1,48 @@
+.upload-page { max-width: 1160px; margin: 0 auto; padding: 28px 12px 48px; }
+.upload-page-heading { text-align: center; margin-bottom: 28px; }
+.upload-page-heading h1 { font-size: 28px; margin: 0 0 8px; text-wrap: balance; }
+.upload-page-heading p { color: var(--text-muted); margin: 0; }
+.upload-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 250px; padding: 30px 16px; border: 1px dashed var(--border-strong); background: var(--bg-card); border-radius: 14px; text-align: center; }
+.upload-drop > svg { color: var(--accent); }
+.upload-drop h2 { font-size: 21px; margin: 0; }
+.upload-drop p { margin: 0; }
+.upload-drop > span { font-size: 12px; color: var(--text-muted); }
+.upload-drop.is-dragging { background: var(--accent-light); border-color: var(--accent); }
+button.upload-browse { border: 0; padding: 0 4px; color: var(--accent); background: transparent; text-decoration: underline; }
+.upload-queue-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 26px 0 16px; }
+.upload-queue-heading h2 { font-size: 15px; }
+.upload-queue-heading h2 span { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.upload-queue { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.upload-item { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); }
+.upload-preview { height: 145px; position: relative; background: var(--surface-hover); border-radius: 6px; overflow: hidden; }
+.upload-preview img { width: 100%; height: 100%; object-fit: contain; }
+.upload-preview button { position: absolute; right: 2px; top: 2px; background: var(--bg-card); }
+.upload-item strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.upload-item > span { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.upload-item.done { border-color: #6ba18c; }
+.upload-item.error { border-color: #dc2626; color: inherit; }
+.upload-item.has-duplicates { grid-column: span 2; }
+.upload-item .error { font-size: 12px; overflow-wrap: anywhere; }
+.upload-result-links { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.upload-result-links a { font-size: 12px; color: var(--accent); }
+.upload-result-links button { font-size: 11px; padding: 6px; }
+.upload-options { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.upload-options h2 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 6px; }
+.upload-options p { margin: 0 0 4px; font-size: 13px; overflow-wrap: anywhere; }
+.upload-options button { flex-shrink: 0; }
+.upload-submit { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 18px; font-size: 12px; color: var(--text-muted); }
+.upload-submit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 620px) {
+  .upload-page { padding: 20px 0; }
+  .upload-page-heading h1 { font-size: 23px; }
+  .upload-options, .upload-submit { flex-direction: column; align-items: stretch; }
+  .upload-queue { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .upload-preview { height: 120px; }
+  .upload-submit-actions > button { flex: 1; }
+}
+.upload-duplicates { margin-top: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+.upload-duplicates ul { display: grid; gap: 8px; list-style: none; padding: 0; margin: 10px 0; }
+.upload-duplicates li { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.upload-duplicates li img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; }
+.upload-duplicate-confirm { margin-top: 8px; }
+.upload-duplicate-confirm button { margin-inline-end: 8px; }

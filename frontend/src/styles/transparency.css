@@ -1,0 +1,34 @@
+.transparency-preferences { margin-block: 12px 20px; font-size: 14px; color: var(--text-main); }
+.transparency-preferences summary { cursor: pointer; min-height: 40px; padding-block: 10px; }
+.transparency-preferences form { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.transparency-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; margin-block: 16px; }
+.transparency-fields label { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.transparency-fields input, .transparency-fields select { max-width: 100%; min-height: 40px; }
+.transparency-fields input[type=color] { width: 100%; padding: 4px; }
+.transparency-checkbox { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.transparency-checkbox input { width: 18px; height: 18px; margin: 0; }
+.transparency-sample { display: grid; place-items: center; min-height: 80px; margin-block: 12px; border: 1px solid var(--border); border-radius: 6px; }
+.transparency-sample span { background: #fff; color: #20242b; padding: 4px 8px; border-radius: 4px; }
+.transparency-preferences .actions { flex-wrap: wrap; }
+.transparency-confirm { padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-block: 12px; }
+.transparency-confirm p { margin-top: 0; }
+.transparency-confirm button { margin-inline-end: 8px; }
+.transparency-compare { display: grid; grid-template-columns: auto minmax(72px, 1fr); gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+.transparency-compare div { min-height: 36px; border: 1px solid var(--border); border-radius: 4px; }
+.alpha-backfill { min-width: 0; }
+.alpha-backfill input[type=number] { display: block; max-width: 140px; margin-top: 8px; }
+.alpha-backfill-options { display: grid; gap: 8px; margin-block: 12px; }
+.alpha-backfill-options select, .alpha-backfill-job select, .alpha-backfill-items select { display: block; max-width: 100%; min-height: 40px; margin-block: 8px; }
+.alpha-backfill .actions { flex-wrap: wrap; }
+.alpha-backfill-items { margin-top: 12px; }
+.alpha-backfill-items summary { cursor: pointer; padding-block: 10px; }
+.alpha-backfill-preview, .alpha-backfill-job { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.alpha-backfill-preview button { margin-inline-end: 8px; }
+.personal-trash { min-width: 0; }
+.personal-trash-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.personal-trash-list button { width: 100%; display: grid; gap: 4px; text-align: left; overflow-wrap: anywhere; }
+.personal-trash-list button[aria-pressed=true] { background: var(--accent-light); }
+.personal-trash-list span { font-size: 13px; color: var(--text-muted); }
+.personal-trash-detail, .personal-trash-confirm { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.personal-trash-detail h3 { margin-top: 0; overflow-wrap: anywhere; }
+.personal-trash-confirm button { margin-inline-end: 8px; }
