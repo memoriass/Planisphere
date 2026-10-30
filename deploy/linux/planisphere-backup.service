@@ -1,0 +1,9 @@
+[Unit]
+Description=Planisphere offline backup (brief maintenance window)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/planisphere/planisphere.env
+ExecStart=/opt/planisphere/current/deploy/linux/backup.sh
+UMask=0077
+TimeoutStartSec=infinity

@@ -1,0 +1,42 @@
+# Insert in the dedicated domain's EXISTING TLS server at the central gateway.
+# Replace both placeholders. Do not add this behind another HTTP reverse proxy.
+# Keep the gateway's existing certificate configuration and unknown-Host rejection.
+if ($host != REPLACE_GALLERY_DOMAIN) { return 444; }
+client_max_body_size 202m;
+client_body_timeout 60s;
+error_page 413 = @gallery_too_large;
+location @gallery_too_large {
+    default_type application/json;
+    add_header Cache-Control no-store always;
+    return 413 '{"error":"Upload request exceeds the gateway limit."}';
+}
+location /api/gallery/ {
+    proxy_pass http://REPLACE_VM_PRIVATE_IP:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host "";
+    proxy_set_header Forwarded "";
+    proxy_request_buffering off;
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_next_upstream off;
+    proxy_read_timeout 120s;
+    proxy_send_timeout 120s;
+}
+location /api/ { return 404; }
+location /data/ { return 404; }
+location / {
+    proxy_pass http://REPLACE_VM_PRIVATE_IP:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host "";
+    proxy_set_header Forwarded "";
+    proxy_cache off;
+    proxy_read_timeout 120s;
+}

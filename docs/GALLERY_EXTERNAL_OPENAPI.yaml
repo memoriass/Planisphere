@@ -1,0 +1,335 @@
+openapi: 3.0.3
+info:
+  title: Planisphere Gallery personal API
+  version: 1.0.0
+  description: >-
+    Gallery paths use existing business services. Bearer access is denied by default;
+    only listed operations accept it. Browser cookie writes require X-CSRF-Token.
+servers:
+  - url: /api/gallery
+components:
+  securitySchemes:
+    personalBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque personal token
+    galleryCookie:
+      type: apiKey
+      in: cookie
+      name: gallery_session
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+        errorCode: {type: string}
+    TokenRecord:
+      type: object
+      required: [id, name, scopes, createdAt, expiresAt]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        scopes:
+          type: array
+          items: {type: string, enum: [read, upload, 'album:write', 'tag:write']}
+        createdAt: {type: string, format: date-time}
+        expiresAt: {type: string, format: date-time}
+        lastUsedAt: {type: string, format: date-time, nullable: true}
+        revokedAt: {type: string, format: date-time, nullable: true}
+    Suggestion:
+      type: object
+      required: [tagId, name, aliases, categoryId, categoryName, usageCount]
+      properties:
+        tagId: {type: integer}
+        name: {type: string}
+        aliases: {type: array, items: {type: string}}
+        categoryId: {type: integer}
+        categoryName: {type: string}
+        usageCount: {type: integer, minimum: 1}
+    Style:
+      type: object
+      required: [id, name, order, usageCount]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        order: {type: integer}
+        usageCount: {type: integer, minimum: 0}
+  parameters:
+    scope:
+      name: scope
+      in: query
+      schema: {type: string, enum: [public, mine]}
+    albumId:
+      name: albumId
+      in: query
+      schema: {type: integer, minimum: 1}
+    includeTagIds:
+      name: includeTagIds
+      in: query
+      description: Comma-separated formal tag IDs; all must match.
+      schema: {type: string, example: '3,9'}
+    excludeTagIds:
+      name: excludeTagIds
+      in: query
+      description: Comma-separated formal tag IDs; none may match.
+      schema: {type: string, example: '12'}
+    styleIds:
+      name: styleIds
+      in: query
+      description: Comma-separated enabled style IDs; any may match.
+      schema: {type: string, example: '1,4'}
+  responses:
+    Unauthorized:
+      description: Missing, invalid, expired, revoked or disabled-account credential.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Missing Bearer scope or operation outside the allowlist.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    RateLimited:
+      description: Personal-token one-minute rate limit.
+      headers:
+        Retry-After: {schema: {type: integer, minimum: 1}}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+paths:
+  /explore:
+    get:
+      summary: ACL-scoped media search and stable ID cursor
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {$ref: '#/components/parameters/scope'}
+        - {$ref: '#/components/parameters/albumId'}
+        - {$ref: '#/components/parameters/includeTagIds'}
+        - {$ref: '#/components/parameters/excludeTagIds'}
+        - {$ref: '#/components/parameters/styleIds'}
+        - {name: q, in: query, schema: {type: string}, description: Submitted keyword or legacy advanced query}
+        - {name: before, in: query, schema: {type: integer}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+      responses:
+        '200': {description: '{items:[media],next:mediaId|null}'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+  /tags/suggest:
+    get:
+      summary: Visible formal tags with contextual usage counts
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {$ref: '#/components/parameters/scope'}
+        - {$ref: '#/components/parameters/albumId'}
+        - {$ref: '#/components/parameters/includeTagIds'}
+        - {$ref: '#/components/parameters/excludeTagIds'}
+        - {$ref: '#/components/parameters/styleIds'}
+        - {name: q, in: query, required: true, schema: {type: string}}
+        - {name: contextQ, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Visible suggestions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/Suggestion'}}
+                  next: {nullable: true}
+  /tags/categories:
+    get:
+      summary: Visible formal categories and contextual media counts
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {$ref: '#/components/parameters/scope'}
+        - {$ref: '#/components/parameters/albumId'}
+        - {$ref: '#/components/parameters/includeTagIds'}
+        - {$ref: '#/components/parameters/excludeTagIds'}
+        - {$ref: '#/components/parameters/styleIds'}
+        - {name: contextQ, in: query, schema: {type: string}}
+      responses:
+        '200': {description: '{items:[{id,name,usageCount}]}'}
+  /styles:
+    get:
+      summary: Enabled styles with same-dimension union counts
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {$ref: '#/components/parameters/scope'}
+        - {$ref: '#/components/parameters/albumId'}
+        - {$ref: '#/components/parameters/includeTagIds'}
+        - {$ref: '#/components/parameters/excludeTagIds'}
+        - {$ref: '#/components/parameters/styleIds'}
+        - {name: q, in: query, schema: {type: string}}
+      responses:
+        '200': {description: '{items:[Style],selectedStyleIds:[int]}'}
+  /admin/styles:
+    get:
+      summary: List managed style mappings; administrator cookie only
+      security: [{galleryCookie: []}]
+      responses:
+        '200': {description: '{items:[{id,name,enabled,order,version,tagIds,needsRepair}]}'}
+  /admin/styles/{styleId}/preview:
+    post:
+      summary: Preview a complete style change and visible matching count
+      security: [{galleryCookie: []}]
+      parameters:
+        - {name: styleId, in: path, required: true, schema: {type: integer}}
+        - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, name, enabled, order, tagIds]
+              properties:
+                version: {type: integer}
+                name: {type: string}
+                enabled: {type: boolean}
+                order: {type: integer}
+                tagIds: {type: array, items: {type: integer}}
+      responses:
+        '200': {description: '{previewId,expiresAt,matchingMediaCount}'}
+  /admin/styles/{styleId}:
+    patch:
+      summary: Apply one confirmed preview; administrator cookie only
+      security: [{galleryCookie: []}]
+      parameters:
+        - {name: styleId, in: path, required: true, schema: {type: integer}}
+        - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Saved style record}
+  /me/tokens:
+    get:
+      summary: List own token records without secret
+      security: [{galleryCookie: []}]
+      responses:
+        '200': {description: '{items:[TokenRecord]}'}
+    post:
+      summary: Create one token; secret appears once
+      security: [{galleryCookie: []}]
+      parameters:
+        - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, expiresAt, confirm]
+              properties:
+                name: {type: string, maxLength: 80}
+                scopes: {type: array, items: {type: string, enum: [read, upload, 'album:write', 'tag:write']}}
+                expiresAt: {type: string, format: date-time}
+                confirm: {type: boolean, enum: [true]}
+      responses:
+        '201': {description: '{token:one-time-secret,record:TokenRecord}'}
+  /me/tokens/{tokenId}:
+    delete:
+      summary: Revoke own token immediately
+      security: [{galleryCookie: []}]
+      parameters:
+        - {name: tokenId, in: path, required: true, schema: {type: string}}
+        - {name: X-CSRF-Token, in: header, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Revoked TokenRecord}
+  /albums:
+    get:
+      summary: List visible nested albums
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      responses:
+        '200': {description: '{items:[album],path:[album],next:id|null}'}
+    post:
+      summary: Create own album, requiring album:write
+      security: [{personalBearer: []}, {galleryCookie: []}]
+      responses:
+        '201': {description: Created album}
+  /albums/{albumId}:
+    patch:
+      summary: Change own album, requiring album:write
+      security: [{personalBearer: []}, {galleryCookie: []}]
+      parameters:
+        - {name: albumId, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: Updated album}
+  /albums/{albumId}/media:
+    get:
+      summary: List visible media within an album
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {name: albumId, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: '{items:[media],next:id|null}'}
+    post:
+      summary: Upload image with upload scope; processing is asynchronous
+      security: [{personalBearer: []}, {galleryCookie: []}]
+      parameters:
+        - {name: albumId, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+      responses:
+        '201': {description: Media with pending status}
+        '409': {description: Quota or current account policy conflict}
+        '429': {$ref: '#/components/responses/RateLimited'}
+  /media/default:
+    post:
+      summary: Upload to own saved default album with upload scope
+      security: [{personalBearer: []}, {galleryCookie: []}]
+      responses:
+        '201': {description: Media with pending status}
+  /media/{mediaId}/status:
+    get:
+      summary: Poll ACL-scoped processing status
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {name: mediaId, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: '{id,status,error,readyAt}'}
+        '404': {description: Media absent or invisible}
+  /media/{mediaId}/details:
+    get:
+      summary: Read visible media and approved formal tags
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {name: mediaId, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: Media details}
+        '404': {description: Media absent or invisible}
+  /media/{mediaId}/{variant}:
+    get:
+      summary: Read ACL-protected original, thumbnail or preview
+      security: [{personalBearer: []}, {galleryCookie: []}, {}]
+      parameters:
+        - {name: mediaId, in: path, required: true, schema: {type: integer}}
+        - {name: variant, in: path, required: true, schema: {type: string, enum: [original, thumb, preview]}}
+      responses:
+        '200': {description: Image bytes}
+        '404': {description: Media absent, invisible or variant not ready}
+  /media/{mediaId}/tags:
+    post:
+      summary: Append existing visible formal tag IDs to own media
+      security: [{personalBearer: []}, {galleryCookie: []}]
+      parameters:
+        - {name: mediaId, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tagIds, confirm]
+              properties:
+                tagIds: {type: array, minItems: 1, maxItems: 20, items: {type: integer, minimum: 1}}
+                confirm: {type: boolean, enum: [true]}
+      responses:
+        '200': {description: '{mediaId,addedTagIds,existingTagIds}'}
+        '400': {description: Invalid or not-visible formal tag ID}
+        '404': {description: Media absent or not owned}

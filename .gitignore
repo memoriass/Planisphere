@@ -4,7 +4,6 @@ config.yaml
 
 # Client Development Artifacts
 */*_modules/
-client/public
 
 # Server Development Artifacts
 .coverage
@@ -13,3 +12,12 @@ server/**/lib/
 server/**/bin/
 server/**/pyvenv.cfg
 __pycache__/
+*.egg-info/
+.venv/
+.python/
+
+# Private instance data, local services and build output
+.runtime/
+frontend/dist/
+frontend/*.tsbuildinfo
+.pytest_cache/

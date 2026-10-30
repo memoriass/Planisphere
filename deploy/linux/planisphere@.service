@@ -1,0 +1,26 @@
+[Unit]
+Description=Planisphere %i
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=planisphere
+Group=planisphere
+WorkingDirectory=/opt/planisphere/current
+EnvironmentFile=/etc/planisphere/planisphere.env
+ExecStart=/opt/planisphere/current/deploy/linux/run.sh %i
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/planisphere
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
