@@ -21,7 +21,7 @@ rc.1 的 Windows 全量结果见下文；其首次干净 Linux CI 为 217 通过
 - `uv lock --check`、`git diff --cached --check`、三个 Linux shell 入口 `bash -n` 均通过。
 - 此前同版部署逻辑已在 WSL Ubuntu 22.04/Python 3.12/PG14 隔离实例验证初始化、三层私图、worker、备份和恢复；详见 [云端准备记录](CLOUD_DEPLOYMENT_READINESS.md)。
 
-GitHub CI 结果以仓库 Actions 对应提交为准；本记录不预先宣称远端检查通过。
+rc.2 干净 Linux CI 已通过：[运行 41032095912](https://github.com/memoriass/Planisphere/actions/runs/41032095912)，代码提交 `8d39e87d6ae3d7b786f751f9f21d3fd95377f75e`。Ubuntu 24.04、Python 3.12、原生 PostgreSQL：**226 passed, 2 skipped**，173.20 秒；前端构建、锁定安装、diff 和 shell 检查成功。两项跳过为未配置真实 Nginx 及未显式启用的原生多进程测试；真实 Nginx 已在上述 Windows 检查通过。最终归档提交仅补充此验收文档，未改变被测代码。
 
 ## 试运行边界
 

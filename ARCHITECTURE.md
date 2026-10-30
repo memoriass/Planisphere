@@ -1,5 +1,7 @@
 # Planisphere 架构与维护边界
 
+当前预发布为 `0.1.0-rc.2`，schema v38；文件树、锁定依赖、源码包与跨平台验证见 [预发布检查](docs/RELEASE_CHECK.md)。Git 保存代码与维护文档，实例资源不进入版本库。
+
 背景移除是独立的二次元试用能力：`routes/background_routes.py` 验证请求，`app/media/background_removal.py` 处理任务权限与确认另存，`background_worker.py` 运行本机固定模型和过期清理，`background_model.py` 在加载前核 SHA-256。单独 `background-removal` worker 持数据库锁并复用 CPU session；常规 `all`／`general` 不运行推理。临时结果只对发起人开放；就绪、有效下载及首次另存延长有效期，自动预览和轮询不续期；下载和按数据库期限清理通过行锁串行化。另存经过上传服务并与回执同交易提交。详见[背景移除 API](docs/BACKGROUND_REMOVAL_API.md)。
 
 Planisphere 以 Python、PostgreSQL 和 React 构建本机图库，沿用上游 Szurubooru 的 `User`、`Post`、`Tag`、`Pool` 模型。Gallery 的受控 HTTP 入口是 `/api/gallery`；私密媒体不能经上游静态 `/data` 路径公开。
