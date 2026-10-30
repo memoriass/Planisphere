@@ -130,6 +130,8 @@ def test_ready_starts_window_and_missing_file_cannot_renew(owner, monkeypatch):
 
 
 def test_orphan_files_are_cleaned_without_touching_unrelated_files(owner, monkeypatch):
+    # A freshly booted Linux host can have monotonic uptime below five minutes.
+    monkeypatch.setattr(worker.time, 'monotonic', lambda: 1.0)
     folder = service.output_path('f' * 32).parent
     folder.mkdir(parents=True, exist_ok=True)
     orphan = folder / (('f' * 32) + '.png')

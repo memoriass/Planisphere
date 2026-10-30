@@ -20,6 +20,6 @@ Planisphere 是以 Python、PostgreSQL 與 React 建立的本機素材圖庫，�
 - [架構與模組邊界](ARCHITECTURE.md)、[後端進度與限制](docs/PLANISPHERE_BACKEND_PROGRESS.md)
 - 前端位於 `frontend/`，Gallery 業務、HTTP、資料庫及任務分別位於根目錄的 `app/`、`routes/`、`database/`、`workers/`；執行資料、媒體、模型及備份留在忽略版控的 `.runtime/`。
 
-当前版本为 **0.1.0-rc.1**，用于部署前试运行。[版本说明](CHANGELOG.md)列出验证结果与限制。代码仓库为 [memoriass/Planisphere](https://github.com/memoriass/Planisphere)。
+当前版本为 **0.1.0-rc.2**，用于部署前试运行。[版本说明](CHANGELOG.md)列出验证结果与限制。代码仓库为 [memoriass/Planisphere](https://github.com/memoriass/Planisphere)。
 
 上游来源和保留边界见 [NOTICE.md](NOTICE.md)，授权见 [LICENSE.md](LICENSE.md)。旧前端与容器部署入口已退役；私密媒体须走 Gallery API。

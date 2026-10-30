@@ -5,6 +5,7 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 import sqlalchemy as sa
+import pytest
 from sqlalchemy.orm import Session
 from PIL import Image
 
@@ -20,6 +21,7 @@ from workers.runner import run_one as run_thumbnail
 from test_flow import API, album, upload
 
 BASE = API + '/admin/local-tags'
+pytestmark = pytest.mark.usefixtures('local_model_ready')
 
 
 def activate(owner, roots, **changes):

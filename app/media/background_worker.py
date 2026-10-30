@@ -19,7 +19,7 @@ _sweep_iterator = None
 
 def sweep_old_files(session):
     global _last_sweep, _sweep_iterator
-    if time.monotonic() - _last_sweep < 300:
+    if _last_sweep and time.monotonic() - _last_sweep < 300:
         return False
     _last_sweep = time.monotonic()
     folder = service.output_path('0' * 32).parent

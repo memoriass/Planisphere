@@ -16,7 +16,7 @@ from test_flow import API, album, upload
 from test_local_tags import activate, choice
 
 
-def test_real_queues_progress_with_thumbnail_backlog_and_retry(owner, monkeypatch):
+def test_real_queues_progress_with_thumbnail_backlog_and_retry(owner, monkeypatch, local_model_ready):
     root = album(owner, 'scheduler fixture')
     activate(owner, [choice(root)], processNewUploads=True, readyDelaySeconds=0, reviewMode='all_manual')
     monkeypatch.setattr(local_tagger, 'infer', lambda *_: [

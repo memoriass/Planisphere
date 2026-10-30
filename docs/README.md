@@ -22,7 +22,7 @@
 
 ## 维护与验收
 
-- [0.1.0-rc.1 预发布检查](RELEASE_CHECK.md)
+- [0.1.0-rc.2 预发布检查](RELEASE_CHECK.md)
 - [Linux 原生部署、服务与恢复流程](LINUX_DEPLOYMENT.md)
 - [云端部署前审查与放行清单](CLOUD_DEPLOYMENT_READINESS.md)（原生 Linux／PostgreSQL／中心 OpenResty）
 - [后端交付进度](PLANISPHERE_BACKEND_PROGRESS.md)、[前端交付进度](PLANISPHERE_FRONTEND_PROGRESS.md)、[独立验收记录](PLANISPHERE_ACCEPTANCE.md)

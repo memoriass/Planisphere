@@ -11,6 +11,21 @@ from app.maintenance import directory_import_worker as worker
 from test_flow import album, API
 
 
+def test_missing_wd_model_blocks_policy_activation(owner, tmp_path, monkeypatch):
+    from app.metadata import local_tagger
+    monkeypatch.setattr(local_tagger, 'model_dir', lambda: tmp_path / 'missing-model')
+    assert local_tagger.status()['status'] == 'unavailable'
+    root = album(owner)
+    url = API + '/admin/local-tags'
+    current = owner.get(url).json
+    draft = {**current['draft'], 'scope': {'albums': [
+        {'albumId': root['id'], 'includeDescendants': False}]}}
+    saved = owner.patch(url, json={'version': current['version'], 'draft': draft})
+    assert saved.status_code == 200
+    assert owner.post(url + '/activation-preview', json={
+        'version': saved.json['version']}).status_code == 409
+
+
 @pytest.mark.parametrize('value', [None, '', 'change', 'REPLACE_WITH_A_RANDOM_LOCAL_SECRET', 'x' * 48])
 def test_placeholder_secret_is_refused_without_echo(value):
     with pytest.raises(RuntimeError) as error:

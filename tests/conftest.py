@@ -27,6 +27,13 @@ from database.migrations import upgrade
 
 
 @pytest.fixture
+def local_model_ready(monkeypatch):
+    """Workflow tests stub inference and readiness; no developer model cache required."""
+    from app.metadata import local_tagger
+    monkeypatch.setattr(local_tagger, 'verified_paths', lambda: [])
+
+
+@pytest.fixture
 def app(tmp_path, monkeypatch):
     monkeypatch.setenv('GALLERY_INSTANCE_ROOT', str(tmp_path / 'instance'))
     # The integration suite shares the previously verified local model cache;
